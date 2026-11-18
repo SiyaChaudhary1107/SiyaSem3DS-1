@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost & Found Portal | ABES Engineering College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" data-view="browse">Lost &amp; Found <span>ABES Engineering College</span></a>
+  <nav>
+    <button data-view="browse" class="active">Browse items</button>
+    <button data-view="post">Post an item</button>
+    <button data-view="mine">My posts</button>
+  </nav>
+  <button id="userBtn" class="user">Sign in</button>
+</header>
+
+<main>
+  <section id="browse" class="view">
+    <div class="hero">
+      <h1>Find what you lost.<br>Return what you found.</h1>
+      <p>Every item reported on campus, in one searchable place.</p>
+      <input id="q" type="search" placeholder="Search by item, place or description, e.g. blue bottle, library" aria-label="Search items">
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="filters">
+      <div class="chips" id="typeChips">
+        <button class="on" data-t="all">All</button>
+        <button data-t="lost">Lost</button>
+        <button data-t="found">Found</button>
+      </div>
+      <select id="catF" aria-label="Category"></select>
+      <select id="statF" aria-label="Status">
+        <option value="open">Still open</option>
+        <option value="returned">Returned</option>
+        <option value="all">All statuses</option>
+      </select>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="post" class="view" hidden>
+    <h2>Post an item</h2>
+    <form id="postForm" class="form">
+      <div class="seg">
+        <label><input type="radio" name="type" value="lost" checked> I lost something</label>
+        <label><input type="radio" name="type" value="found"> I found something</label>
+      </div>
+      <label>Item name<input name="title" required maxlength="60" placeholder="Black HP laptop charger"></label>
+      <div class="two">
+        <label>Category<select name="cat" id="catP"></select></label>
+        <label>Date<input type="date" name="date" required></label>
+      </div>
+      <label>Where? <input name="place" required maxlength="60" placeholder="Library, 2nd floor"></label>
+      <label>Description<textarea name="desc" rows="3" required maxlength="300" placeholder="Colour, brand, marks, anything that helps identify it"></textarea></label>
+      <label id="qWrap" hidden>Verification question (only the owner can answer)<input name="question" maxlength="100" placeholder="What sticker is on the back?"></label>
+      <label>Photo (optional)<input type="file" name="img" accept="image/*"></label>
+      <button class="primary" type="submit">Post item</button>
+    </form>
+  </section>
+
+  <section id="mine" class="view" hidden>
+    <h2>My posts</h2>
+    <p class="muted">Items you posted, and claims waiting for your approval.</p>
+    <div id="mineGrid" class="grid"></div>
+  </section>
+</main>
+
+<dialog id="authDlg">
+  <form id="authForm" method="dialog" class="form">
+    <h3>Sign in</h3>
+    <p class="muted">Use your name and college email so others can reach you.</p>
+    <label>Name<input name="name" required></label>
+    <label>Email<input type="email" name="email" required placeholder="name@abes.ac.in"></label>
+    <div class="row"><button type="button" class="ghost" data-close>Cancel</button><button class="primary">Sign in</button></div>
+  </form>
+</dialog>
+
+<dialog id="itemDlg"><div id="itemBody"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

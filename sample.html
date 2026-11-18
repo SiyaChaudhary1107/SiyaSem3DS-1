@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Library Management System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f4f8;
+            margin: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background-color: lightblue;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: lightblue;
+        }
+
+        .delete {
+            background-color: lightcoral;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Library Management System</h1>
+
+    <h2>Enter Book Details</h2>
+
+    <input type="number" id="bookId" placeholder="Book ID">
+    <input type="text" id="title" placeholder="Book Title">
+    <input type="text" id="author" placeholder="Author">
+    <input type="text" id="category" placeholder="Category">
+
+    <br>
+
+    <button onclick="addBook()">Add Book</button>
+    <button onclick="updateBook()">Update Book</button>
+    <button onclick="clearForm()">Clear</button>
+
+    <h2>Available Books</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Book ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="bookList"></tbody>
+    </table>
+
+</div>
+
+<script>
+
+let books = [
+    {
+        bookId: 101,
+        title: "C Programming",
+        author: "Dennis Ritchie",
+        category: "Programming"
+    },
+    {
+        bookId: 102,
+        title: "Wings of Fire",
+        author: "A.P.J. Abdul Kalam",
+        category: "Biography"
+    },
+    {
+        bookId: 103,
+        title: "The Alchemist",
+        author: "Paulo Coelho",
+        category: "Fiction"
+    }
+];
+
+let selectedId = null;
+
+// Display all books
+function displayBooks() {
+
+    let data = "";
+
+    books.forEach(book => {
+
+        data += `
+        <tr>
+            <td>${book.bookId}</td>
+            <td>${book.title}</td>
+            <td>${book.author}</td>
+            <td>${book.category}</td>
+
+            <td>
+                <button onclick="editBook(${book.bookId})">
+                    Edit
+                </button>
+
+                <button class="delete"
+                    onclick="deleteBook(${book.bookId})">
+                    Delete
+                </button>
+            </td>
+        </tr>
+        `;
+
+    });
+
+    document.getElementById("bookList").innerHTML = data;
+}
+
+// Get input values
+function getBook() {
+
+    return {
+        bookId: Number(document.getElementById("bookId").value),
+        title: document.getElementById("title").value.trim(),
+        author: document.getElementById("author").value.trim(),
+        category: document.getElementById("category").value.trim()
+    };
+
+}
+
+// Add a book
+function addBook() {
+
+    let book = getBook();
+
+    if (!book.bookId || !book.title || !book.author || !book.category) {
+        alert("Please enter all details");
+        return;
+    }
+
+    if (books.some(b => b.bookId === book.bookId)) {
+        alert("Book ID already exists");
+        return;
+    }
+
+    books.push(book);
+
+    displayBooks();
+    clearForm();
+
+    alert("Book added successfully!");
+
+}
+
+// Edit a book
+function editBook(id) {
+
+    let book = books.find(b => b.bookId === id);
+
+    document.getElementById("bookId").value = book.bookId;
+    document.getElementById("title").value = book.title;
+    document.getElementById("author").value = book.author;
+    document.getElementById("category").value = book.category;
+
+    selectedId = id;
+
+}
+
+// Update a book
+function updateBook() {
+
+    if (selectedId === null) {
+        alert("Please select a book first");
+        return;
+    }
+
+    let book = getBook();
+
+    if (!book.bookId || !book.title || !book.author || !book.category) {
+        alert("Please enter all details");
+        return;
+    }
+
+    if (books.some(b => b.bookId === book.bookId && b.bookId !== selectedId)) {
+        alert("Book ID already exists");
+        return;
+    }
+
+    let index = books.findIndex(b => b.bookId === selectedId);
+
+    books[index] = book;
+
+    displayBooks();
+    clearForm();
+
+    alert("Book updated successfully!");
+
+}
+
+// Delete a book
+function deleteBook(id) {
+
+    if (confirm("Are you sure you want to delete this book?")) {
+
+        books = books.filter(b => b.bookId !== id);
+
+        displayBooks();
+        clearForm();
+
+        alert("Book deleted successfully!");
+
+    }
+
+}
+
+// Clear input fields
+function clearForm() {
+
+    document.getElementById("bookId").value = "";
+    document.getElementById("title").value = "";
+    document.getElementById("author").value = "";
+    document.getElementById("category").value = "";
+
+    selectedId = null;
+
+}
+
+// Show books when page loads
+displayBooks();
+
+</script>
+
+</body>
+</html>
