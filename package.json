@@ -1,0 +1,27 @@
+{
+  "name": "sem3webd",
+  "version": "1.0.0",
+  "description": "",
+  "main": "assignment2.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SiyaChaudhary1107/SiyaSem3DS-1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SiyaChaudhary1107/SiyaSem3DS-1/issues"
+  },
+  "homepage": "https://github.com/SiyaChaudhary1107/SiyaSem3DS-1#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-graphql": "^0.12.0",
+    "graphql": "^15.11.0",
+    "mongoose": "^9.13.3"
+  }
+}
